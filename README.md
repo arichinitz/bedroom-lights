@@ -2,6 +2,8 @@
 
 Control my bedroom's RGB LED strip from any phone or browser. A password-protected web page sets the brightness (1-10, or off) and one of 10 colors. An ESP32 checks for changes every 2 seconds and fades the strip to match.
 
+<p align="center"><img src="website/screenshot.png" alt="The Bedroom Lights control page" width="360"></p>
+
 ## How it works
 
 ```
@@ -38,7 +40,9 @@ ESP32 GPIO 23 ──[ 330 Ω ]──────► Strip DIN
 
 | Path | What it is |
 | --- | --- |
-| `worker/worker.js` | Cloudflare Worker: the control page and the `/set`, `/get` and `/state` endpoints |
+| `website/index.html` | The final control page on its own, exactly as the live site serves it (open it in a browser to see the design) |
+| `website/screenshot.png` | Screenshot of the control page |
+| `worker/worker.js` | Cloudflare Worker: serves the same page (the `HTML` string at the top) plus the `/set`, `/get` and `/state` endpoints |
 | `database/schema.sql` | Creates the D1 table and its single row |
 | `esp32/bedroom_lights/bedroom_lights.ino` | Arduino sketch for the ESP32 |
 
