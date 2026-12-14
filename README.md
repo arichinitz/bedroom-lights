@@ -59,12 +59,12 @@ ESP32 GPIO 23 ──[ 330 Ω ]──────► Strip DIN
 ### 2. ESP32
 
 1. In the Arduino IDE, install the **Adafruit NeoPixel** library.
-2. Open `esp32/bedroom_lights/bedroom_lights.ino` and fill in your Wi-Fi name and password, your Worker's address and device key, and `NUM_LEDS`.
+2. Open `esp32/bedroom_lights/bedroom_lights.ino` and fill in your Wi-Fi name and password, and your device key. `NUM_LEDS` is set to 200, which covers any strip up to 200 LEDs.
 3. Upload. The Serial Monitor (9600 baud) prints each new level and color.
 
 ## Tuning
 
-- `NUM_LEDS`: must match your strip, or only part of it lights.
+- `NUM_LEDS`: must be at least your strip's real LED count. If it is too low, only the first LEDs light (this was the fix for that bug). A higher number is harmless.
 - `MAX_SCALE`: lower it (for example to `0.5`) if the supply is too small and the ESP resets at full brightness.
 - `GAMMA`: raise it if low levels look too bright.
 - Colors swapped (red shows as green)? Change `NEO_GRB` to `NEO_RGB`.

@@ -9,10 +9,10 @@
 
 const char* ssid = "YOUR_WIFI_NAME";
 const char* pass = "YOUR_WIFI_PASSWORD";
-const char* url  = "https://lights.YOUR_SUBDOMAIN.workers.dev/state?key=YOUR_DEVICE_KEY";
+const char* url  = "https://lights.chinitzari.workers.dev/state?key=YOUR_REAL_DEVICE_KEY";
 
 const int lightPin = 23;
-const int NUM_LEDS = 30;               // CHANGE to your strip's LED count
+const int NUM_LEDS = 200;              // must be at least your strip's real LED count (extra is harmless)
 const unsigned long POLL_MS = 2000;    // how often to ask the server
 const float GAMMA = 1.8;               // raise if low levels look too bright
 const float MAX_SCALE = 1.0;           // set to 0.5 if your 5V supply is undersized
@@ -96,7 +96,7 @@ void loop() {
           level = newLevel;
           baseR = r; baseG = g; baseB = b;
           computeTarget();
-          Serial.printf("LEVEL: %d / 10  COLOR: #%06X\n", level, (unsigned)rgb);
+          Serial.printf("LEVEL: %d / 10   COLOR: #%06X\n", level, (unsigned)rgb);
         }
       } else {
         Serial.print("Request failed, code: ");
